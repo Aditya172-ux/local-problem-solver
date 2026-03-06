@@ -1,775 +1,564 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
+// Professional Icons (SVG)
+const Icons = {
+  Home: () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+  ),
+  Report: () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+  ),
+  ListView: () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+  ),
+  Dashboard: () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+  ),
+  Location: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+  ),
+  User: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+  ),
+  Check: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  ),
+  Send: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+  ),
+  Smartphone: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+  ),
+  Activity: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+  ),
+  Award: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+  )
+};
+
 function App() {
-  const [currentView, setCurrentView] = useState('home');
+  const [currentView, setCurrentView] = useState('landing');
   const [language, setLanguage] = useState('en');
   const [problems, setProblems] = useState([
     {
       id: 1,
       title: "Pothole on Main Street",
-      description: "Large pothole causing traffic issues and vehicle damage",
+      description: "Large pothole causing traffic issues and vehicle damage. Multiple residents have reported flat tires in the last week.",
       location: "Main Street & 5th Avenue",
       category: "infrastructure",
+      priority: "high",
       status: "pending",
       reporter: "John D.",
-      date: "2023-06-15",
+      date: "2024-03-01",
       upvotes: 24,
-      image: "/placeholder-image.jpg"
+      upvotedBy: [],
+      image: "https://images.squarespace-cdn.com/content/v1/573365789f726693272dc91a/1704992146415-CI272VYXPALWT52IGLUB/AdobeStock_201419293.jpeg?format=1500w",
+      comments: [
+        { id: 1, user: "City Council", text: "We have noted this and added it to the week's maintenance schedule.", role: "authority" }
+      ]
     },
     {
       id: 2,
       title: "Broken Streetlight",
-      description: "Streetlight out for over a month, safety concern at night",
-      location: "Park Road near School",
+      description: "Streetlight has been out for over a month. This is a significant safety concern for pedestrians at night.",
+      location: "Park Road near High School",
       category: "utilities",
+      priority: "medium",
       status: "in-progress",
       reporter: "Priya S.",
-      date: "2023-06-10",
+      date: "2024-02-28",
       upvotes: 18,
-      image: "/placeholder-image.jpg"
+      upvotedBy: [],
+      image: "https://assets.telegraphindia.com/telegraph/23RanRMCLight3_192419.jpg",
+      comments: []
     },
     {
       id: 3,
       title: "Overflowing Garbage Bins",
-      description: "Public bins overflowing, attracting pests and bad smell",
+      description: "Public bins are overflowing every weekend, attracting pests and creating an unpleasant smell at the park entrance.",
       location: "Central Park Entrance",
       category: "sanitation",
+      priority: "low",
       status: "resolved",
       reporter: "Raj K.",
-      date: "2023-06-05",
+      date: "2024-02-25",
       upvotes: 32,
-      image: "/placeholder-image.jpg"
+      upvotedBy: [],
+      image: "https://media.istockphoto.com/id/1674278993/photo/street-bins-overflowing-with-garbage.jpg?s=612x612&w=0&k=20&c=MePDP1IVX1c9fv35Q7Y9pLv42RPy27k_70cdCXm0yX4=",
+      comments: [
+        { id: 1, user: "CleanCity NGO", text: "Regular cleaning resumed on Feb 26.", role: "ngo" }
+      ]
     }
   ]);
-  
-  const [user, setUser] = useState(null); // null = not logged in, {name, role} = logged in
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [authMode, setAuthMode] = useState('login'); // 'login' or 'signup'
+
+  const [user, setUser] = useState(null);
+  const [authMode, setAuthMode] = useState('login');
 
   const translations = {
     en: {
-      title: "Local Problem Solver",
-      tagline: "Report local issues and get them resolved by authorities and NGOs",
-      reportProblem: "Report a Problem",
-      viewProblems: "View Problems",
-      dashboard: "Transparency Dashboard",
+      title: "Solver.",
+      tagline: "Empowering communities to solve local issues through collective action and transparency.",
+      reportProblem: "Report Issue",
+      viewProblems: "Explore Map",
+      dashboard: "Insights",
       login: "Login",
-      signup: "Sign Up",
-      logout: "Logout",
-      loginAs: "Login as",
-      authority: "Authority",
+      signup: "Join Us",
+      logout: "Log out",
+      loginAs: "Account Type",
+      authority: "Government",
       ngo: "NGO",
       citizen: "Citizen",
-      username: "Username",
-      password: "Password",
-      confirmPassword: "Confirm Password",
-      loginBtn: "Login",
-      signupBtn: "Sign Up",
-      alreadyHaveAccount: "Already have an account?",
-      dontHaveAccount: "Don't have an account?",
-      loginAsAuthority: "Login as Authority",
-      loginAsNGO: "Login as NGO",
-      markAsSolving: "Mark as Solving",
-      markAsSolved: "Mark as Solved"
-    },
-    hi: {
-      title: "स्थानीय समस्या हल करनेवाला",
-      tagline: "स्थानीय मुद्दों की रिपोर्ट करें और प्राधिकरण और एनजीओ द्वारा उन्हें हल करें",
-      reportProblem: "एक समस्या की रिपोर्ट करें",
-      viewProblems: "समस्याओं को देखें",
-      dashboard: "पारदर्शिता डैशबोर्ड",
-      login: "लॉग इन करें",
-      signup: "साइन अप करें",
-      logout: "लॉग आउट",
-      loginAs: "के रूप में लॉगिन करें",
-      authority: "प्राधिकरण",
-      ngo: "एनजीओ",
-      citizen: "नागरिक",
-      username: "उपयोगकर्ता नाम",
-      password: "पासवर्ड",
-      confirmPassword: "पासवर्ड की पुष्टि करें",
-      loginBtn: "लॉग इन करें",
-      signupBtn: "साइन अप करें",
-      alreadyHaveAccount: "क्या आपके पास पहले से एक खाता मौजूद है?",
-      dontHaveAccount: "क्या आपके पास खाता नहीं है?",
-      loginAsAuthority: "प्राधिकरण के रूप में लॉगिन करें",
-      loginAsNGO: "एनजीओ के रूप में लॉगिन करें",
-      markAsSolving: "हल कर रहे हैं के रूप में चिह्नित करें",
-      markAsSolved: "हल कर दिया गया के रूप में चिह्नित करें"
-    },
-    mr: {
-      title: "स्थानिक समस्या सोडवणारा",
-      tagline: "स्थानिक समस्यांचा अहवाल द्या आणि अधिकाऱ्यां आणि NGO द्वारे त्यांचे निराकरण करा",
-      reportProblem: "एक समस्येचा अहवाल द्या",
-      viewProblems: "समस्या पहा",
-      dashboard: "पारदर्शकता डॅशबोर्ड",
-      login: "लॉग इन करा",
-      signup: "साइन अप करा",
-      logout: "लॉग आउट",
-      loginAs: "म्हणून लॉग इन करा",
-      authority: "अधिकारी",
-      ngo: "एनजीओ",
-      citizen: "नागरिक",
-      username: "वापरकर्तानाव",
-      password: "संकेतशब्द",
-      confirmPassword: "संकेतशब्दची पुष्टी करा",
-      loginBtn: "लॉग इन करा",
-      signupBtn: "साइन अप करा",
-      alreadyHaveAccount: "आधीपासूनच खाते आहे का?",
-      dontHaveAccount: "खाते नाही का?",
-      loginAsAuthority: "अधिकारी म्हणून लॉग इन करा",
-      loginAsNGO: "एनजीओ म्हणून लॉग इन करा",
-      markAsSolving: "सोडवत आहे म्हणून चिन्हांकित करा",
-      markAsSolved: "सोडवलेले म्हणून चिन्हांकित करा"
+      username: "User ID",
+      password: "Security Key",
+      confirmPassword: "Verify Key",
+      loginBtn: "Access Portal",
+      signupBtn: "Create Account",
+      alreadyHaveAccount: "Member already?",
+      dontHaveAccount: "First time here?",
+      markAsSolving: "Initialize Fix",
+      markAsSolved: "Confirm Resolution",
+      underReview: "Under Review"
     }
   };
 
   const t = translations[language];
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentView]);
+
   const handleProblemReported = (newProblem) => {
-    setProblems(prevProblems => [newProblem, ...prevProblems]);
+    setProblems(prev => [{ ...newProblem, comments: [] }, ...prev]);
+    setCurrentView('view');
   };
 
-  const handleLogin = (userData) => {
+  const updateProblemStatus = (problemId, newStatus) => {
+    setProblems(prev => prev.map(p => p.id === problemId ? { ...p, status: newStatus } : p));
+  };
+
+  const handleAddComment = (problemId, commentText) => {
+    if (!user) return;
+    const newComment = {
+      id: Date.now(),
+      user: user.name,
+      text: commentText,
+      role: user.role
+    };
+    setProblems(prev => prev.map(p =>
+      p.id === problemId ? { ...p, comments: [...p.comments, newComment] } : p
+    ));
+  };
+
+  const handleUpvote = (problemId) => {
+    if (!user) return;
+    setProblems(prev => prev.map(p => {
+      if (p.id === problemId) {
+        if (p.upvotedBy && p.upvotedBy.includes(user.email)) return p;
+        const newUpvotes = p.upvotes + 1;
+        const newUpvotedBy = [...(p.upvotedBy || []), user.email];
+        // Threshold Logic: 50+ upvotes = High Priority
+        const newPriority = newUpvotes >= 50 ? 'high' : p.priority;
+        return { ...p, upvotes: newUpvotes, upvotedBy: newUpvotedBy, priority: newPriority };
+      }
+      return p;
+    }));
+  };
+
+  const handleLoginSuccess = (userData) => {
     setUser(userData);
-    setShowAuthModal(false);
+    setCurrentView('view');
   };
 
   const handleLogout = () => {
     setUser(null);
-  };
-
-  const updateProblemStatus = (problemId, newStatus) => {
-    setProblems(prevProblems => 
-      prevProblems.map(problem => 
-        problem.id === problemId 
-          ? { ...problem, status: newStatus } 
-          : problem
-      )
-    );
-  };
-
-  const renderCurrentView = () => {
-    switch(currentView) {
-      case 'report':
-        return <ReportProblemView onProblemReported={handleProblemReported} user={user} />;
-      case 'view':
-        return <ViewProblemsView 
-          problems={problems} 
-          user={user} 
-          onUpdateStatus={updateProblemStatus}
-          t={t}
-        />;
-      case 'dashboard':
-        return <DashboardView />;
-      default:
-        return <HomeView setCurrentView={setCurrentView} t={t} />;
-    }
+    setCurrentView('landing');
   };
 
   return (
     <div className="app">
-      <Header 
-        language={language} 
-        setLanguage={setLanguage} 
-        setCurrentView={setCurrentView} 
-        t={t} 
+      <Header
+        t={t}
         user={user}
-        onLoginClick={() => setShowAuthModal(true)}
+        language={language}
+        setLanguage={setLanguage}
+        setCurrentView={setCurrentView}
+        currentView={currentView}
         onLogout={handleLogout}
+        onLoginClick={() => setCurrentView('auth')}
       />
-      
-      <main>
-        {renderCurrentView()}
+
+      <main className="container">
+        {user && (user.role === 'authority' || user.role === 'ngo') && (
+          <NotificationBar problems={problems} />
+        )}
+        {currentView === 'landing' && <LandingView setCurrentView={setCurrentView} t={t} />}
+        {currentView === 'auth' && (
+          <div className="auth-page">
+            <AuthModal
+              mode={authMode}
+              setMode={setAuthMode}
+              onClose={() => setCurrentView('landing')}
+              onLogin={handleLoginSuccess}
+              t={t}
+              fullPage={true}
+            />
+          </div>
+        )}
+        {user && currentView === 'report' && <ReportProblemView onProblemReported={handleProblemReported} user={user} />}
+        {user && currentView === 'view' && <ViewProblemsView problems={problems} user={user} onUpdateStatus={updateProblemStatus} onAddComment={handleAddComment} onUpvote={handleUpvote} t={t} />}
       </main>
-      
+
       <Footer />
-      
-      {showAuthModal && (
-        <AuthModal 
-          mode={authMode}
-          setMode={setAuthMode}
-          onClose={() => setShowAuthModal(false)}
-          onLogin={handleLogin}
-          t={t}
-        />
-      )}
     </div>
   );
 }
 
-const Header = ({ language, setLanguage, setCurrentView, t, user, onLoginClick, onLogout }) => {
-  return (
-    <header className="header">
-      <div className="container">
-        <h1>{t.title}</h1>
-        <nav>
-          <button onClick={() => setCurrentView('home')}>{t.title}</button>
-          <button onClick={() => setCurrentView('report')}>{t.reportProblem}</button>
-          <button onClick={() => setCurrentView('view')}>{t.viewProblems}</button>
-          <button onClick={() => setCurrentView('dashboard')}>{t.dashboard}</button>
-          
-          <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-            <option value="en">English</option>
-            <option value="hi">हिंदी</option>
-            <option value="mr">मराठी</option>
-            <option value="ta">தமிழ்</option>
-            <option value="te">తెలుగు</option>
-            <option value="bn">বাংলা</option>
-          </select>
-          
-          {user ? (
+const Header = ({ t, user, language, setLanguage, setCurrentView, currentView, onLogout, onLoginClick }) => (
+  <header className="header">
+    <div className="container">
+      <h1 style={{ cursor: 'pointer' }} onClick={() => setCurrentView('landing')}>{t.title}</h1>
+      <nav>
+        {user ? (
+          <>
+            <button onClick={() => setCurrentView('view')} className={currentView === 'view' ? 'active' : ''}><Icons.ListView /> {t.viewProblems}</button>
+            <button onClick={() => setCurrentView('report')} className={currentView === 'report' ? 'active' : ''}><Icons.Report /> {t.reportProblem}</button>
             <div className="user-info">
-              <span>Welcome, {user.name} ({user.role})</span>
+              <Icons.User />
+              <div className="user-details">
+                <span className="name">{user.name}</span>
+                <span className="role">{user.role}</span>
+              </div>
               <button className="auth-btn" onClick={onLogout}>{t.logout}</button>
             </div>
-          ) : (
-            <>
-              <button className="auth-btn" onClick={onLoginClick}>{t.login}</button>
-              <button className="auth-btn" onClick={onLoginClick}>{t.signup}</button>
-            </>
-          )}
-        </nav>
+          </>
+        ) : (
+          <>
+            <button onClick={() => setCurrentView('landing')} className={currentView === 'landing' ? 'active' : ''}><Icons.Home /> Home</button>
+            {currentView !== 'auth' && (
+              <button className="primary-btn auth-btn" onClick={onLoginClick}>{t.login}</button>
+            )}
+          </>
+        )}
+
+        <select value={language} onChange={(e) => setLanguage(e.target.value)} style={{ marginLeft: '1rem' }}>
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+);
+
+const LandingView = ({ setCurrentView, t }) => (
+  <div className="landing-container">
+    <section className="hero">
+      <div className="hero-content">
+        <div className="badge">Community Driven</div>
+        <h2>{t.tagline}</h2>
+        <p>The smartest way to report, track, and resolve local community problems. Join the movement for a cleaner, safer city.</p>
+        <div className="cta-buttons">
+          <button className="primary-btn" onClick={() => setCurrentView('auth')}>Get Started Now</button>
+          <button className="secondary-btn" onClick={() => setCurrentView('auth')}>Learn More</button>
+        </div>
       </div>
-    </header>
-  );
-};
 
-const HomeView = ({ setCurrentView, t }) => {
-  const [isVisible, setIsVisible] = useState(false);
+      <div className="features">
+        {[
+          { title: "Smart Reporting", desc: "Instantly categorize issues with our AI-assisted platform.", icon: <Icons.Smartphone /> },
+          { title: "Complete Transparency", desc: "Watch live as authorities and NGOs initialize fixes.", icon: <Icons.Activity /> },
+          { title: "Earn Recognition", desc: "Build your reputation as a top community contributor.", icon: <Icons.Award /> }
+        ].map((f, i) => (
+          <div key={i} className="feature-card">
+            <div className="feature-icon">{f.icon}</div>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+    {/* Integrated Insights Section */}
+    <section className="home-insights">
+      <div className="section-header">
+        <h2>Community Insights</h2>
+        <p>Live transparency metrics for our city's resolution progress.</p>
+      </div>
+      <div className="stats-overview">
+        {[
+          { label: "Reports Filed", value: "1,247", trend: "+12%" },
+          { label: "Resolved Rate", value: "84%", trend: "+5%" },
+          { label: "Avg Fix Time", value: "3.2 Days", trend: "-1.5h" }
+        ].map((s, i) => (
+          <div key={i} className="stat-card">
+            <span className="stat-number">{s.value}</span>
+            <span className="stat-label">{s.label}</span>
+            <div className="stat-trend">{s.trend} vs last month</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+);
+
+const NotificationBar = ({ problems }) => {
+  const urgentIssues = problems.filter(p => p.priority === 'high' && p.status !== 'resolved');
+  if (urgentIssues.length === 0) return null;
 
   return (
-    <div className="home-view">
-      <section className={`hero ${isVisible ? 'hero-visible' : ''}`}>
-        <div className="hero-content">
-          <h2>{t.tagline}</h2>
-          <p>
-            Our platform connects citizens with government authorities and NGOs to solve local problems faster.
-            Earn rewards, track progress, and contribute to your community.
-          </p>
-          <div className="cta-buttons">
-            <button className="primary-btn" onClick={() => setCurrentView('report')}>
-              Report a Problem
-            </button>
-            <button className="secondary-btn" onClick={() => setCurrentView('view')}>
-              View Problems
-            </button>
+    <div className="notification-bar">
+      <div className="notification-label">URGENT CALL TO ACTION</div>
+      <div className="notification-content">
+        {urgentIssues.slice(0, 3).map(issue => (
+          <div key={issue.id} className="notification-item">
+            <strong>{issue.title}</strong> at <span>{issue.location}</span>
           </div>
-        </div>
-      </section>
-
-      <section className="features">
-        <div className="feature-card">
-          <h3>All Local Problems Covered</h3>
-          <p>From potholes to sanitation, we cover all types of local issues.</p>
-        </div>
-        
-        <div className="feature-card">
-          <h3>Faster Solutions</h3>
-          <p>Multiple stakeholders work together for quicker resolution.</p>
-        </div>
-        
-        <div className="feature-card">
-          <h3>Rewards & Gamification</h3>
-          <p>Earn points, badges, and coupons for reporting and resolving issues.</p>
-        </div>
-        
-        <div className="feature-card">
-          <h3>Multi-Language Support</h3>
-          <p>Available in Hindi, Marathi, Tamil, Telugu, Bengali and more.</p>
-        </div>
-        
-        <div className="feature-card">
-          <h3>Public Transparency</h3>
-          <p>Track progress and see how your city ranks in problem resolution.</p>
-        </div>
-        
-        <div className="feature-card">
-          <h3>Fake Complaint Control</h3>
-          <p>AI verification and community flagging prevent misuse.</p>
-        </div>
-      </section>
+        ))}
+      </div>
     </div>
   );
 };
 
 const ReportProblemView = ({ onProblemReported, user }) => {
-  const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    location: '',
-    category: 'infrastructure'
-  });
-  
+  const [formData, setFormData] = useState({ title: '', description: '', location: '', category: 'infrastructure', priority: 'medium' });
   const [imagePreview, setImagePreview] = useState(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-  
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setFormData(prev => ({
-        ...prev,
-        image: file
-      }));
-      
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-  
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call delay
-    setTimeout(() => {
-      // Create a problem object with all the form data
-      const newProblem = {
-        id: Date.now(), // Simple ID generation
-        title: formData.title,
-        description: formData.description,
-        location: formData.location,
-        category: formData.category,
-        status: 'pending',
-        reporter: user ? user.name : 'Anonymous',
-        date: new Date().toISOString().split('T')[0],
-        upvotes: 0,
-        image: imagePreview || '/placeholder-image.jpg'
-      };
-      
-      // Pass the new problem to the parent component
-      onProblemReported(newProblem);
-      
-      // Reset form
-      setFormData({
-        title: '',
-        description: '',
-        location: '',
-        category: 'infrastructure'
-      });
-      setImagePreview(null);
-      setIsSubmitting(false);
-      
-      alert('Problem reported successfully!');
-    }, 1000);
+    onProblemReported({
+      ...formData,
+      id: Date.now(),
+      status: 'pending',
+      reporter: user?.name || 'Guest User',
+      date: new Date().toISOString().split('T')[0],
+      upvotes: 0,
+      image: imagePreview || 'https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&q=80&w=800'
+    });
   };
-  
+
   return (
     <div className="report-view">
-      <h2>Report a Local Problem</h2>
-      <form onSubmit={handleSubmit} className="report-form">
+      <div className="form-header">
+        <h2>Report Community Issue</h2>
+        <p>Your report helps authorities prioritize maintenance.</p>
+      </div>
+      <form onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="title">Problem Title</label>
-          <input
-            type="text"
-            id="title"
-            name="title"
-            value={formData.title}
-            onChange={handleInputChange}
-            required
-            placeholder="e.g., Pothole on Main Street"
-          />
+          <label>Issue Headline</label>
+          <input type="text" required value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Describe the issue in a few words" />
         </div>
-        
         <div className="form-group">
-          <label htmlFor="description">Description</label>
-          <textarea
-            id="description"
-            name="description"
-            value={formData.description}
-            onChange={handleInputChange}
-            rows="4"
-            required
-            placeholder="Describe the problem in detail..."
-          ></textarea>
+          <label>Context & Details</label>
+          <textarea rows="4" required value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} placeholder="What's happening? How long has it been an issue?" />
         </div>
-        
         <div className="form-group">
-          <label htmlFor="location">Location</label>
-          <input
-            type="text"
-            id="location"
-            name="location"
-            value={formData.location}
-            onChange={handleInputChange}
-            required
-            placeholder="e.g., Main Street & 5th Avenue"
-          />
+          <label>Exact Location</label>
+          <input type="text" required value={formData.location} onChange={e => setFormData({ ...formData, location: e.target.value })} placeholder="Address or landmark" />
         </div>
-        
         <div className="form-group">
-          <label htmlFor="category">Category</label>
-          <select
-            id="category"
-            name="category"
-            value={formData.category}
-            onChange={handleInputChange}
-          >
-            <option value="infrastructure">Infrastructure</option>
-            <option value="sanitation">Sanitation</option>
-            <option value="utilities">Utilities</option>
-            <option value="environment">Environment</option>
-            <option value="publicSafety">Public Safety</option>
-            <option value="other">Other</option>
-          </select>
+          <label>Priority Level</label>
+          <div className="priority-selector">
+            {['high', 'medium', 'low'].map(level => (
+              <button
+                key={level}
+                type="button"
+                className={`priority-btn ${level} ${formData.priority === level ? 'selected' : ''}`}
+                onClick={() => setFormData({ ...formData, priority: level })}
+              >
+                {level.toUpperCase()}
+              </button>
+            ))}
+          </div>
         </div>
-        
         <div className="form-group">
-          <label htmlFor="image">Photo of the Problem</label>
-          <input
-            type="file"
-            id="image"
-            name="image"
-            accept="image/*"
-            onChange={handleImageChange}
-            required
-          />
-          {imagePreview && (
-            <div className="image-preview">
-              <img src={imagePreview} alt="Preview" />
-            </div>
-          )}
+          <label>Visual Evidence</label>
+          <div className="file-input-wrapper">
+            <input type="file" onChange={e => {
+              const reader = new FileReader();
+              reader.onload = () => setImagePreview(reader.result);
+              reader.readAsDataURL(e.target.files[0]);
+            }} />
+          </div>
+          {imagePreview && <img src={imagePreview} alt="Preview" style={{ width: '100%', marginTop: '1rem', borderRadius: '12px' }} />}
         </div>
-        
-        <button 
-          type="submit" 
-          className="primary-btn"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? 'Submitting...' : 'Submit Problem'}
-        </button>
+        <button type="submit" className="primary-btn" style={{ width: '100%', padding: '1.25rem' }}>File Formal Report</button>
       </form>
     </div>
   );
 };
 
-const ViewProblemsView = ({ problems, user, onUpdateStatus, t }) => {
-  const getStatusClass = (status) => {
-    switch(status) {
-      case 'resolved': return 'status-resolved';
-      case 'in-progress': return 'status-in-progress';
-      case 'pending': return 'status-pending';
-      default: return '';
-    }
-  };
-  
-  const getStatusText = (status) => {
-    switch(status) {
-      case 'resolved': return 'Resolved';
-      case 'in-progress': return 'In Progress';
-      case 'pending': return 'Pending';
-      default: return status;
-    }
-  };
-  
-  const handleUpdateStatus = (problemId, newStatus) => {
-    if (user && (user.role === 'authority' || user.role === 'ngo')) {
-      onUpdateStatus(problemId, newStatus);
-    } else {
-      alert('You must be logged in as an authority or NGO to update problem status.');
-    }
-  };
-  
-  return (
-    <div className="view-problems">
-      <h2>Local Problems</h2>
-      {problems.length === 0 ? (
-        <div className="no-problems">
-          <p>No problems reported yet. Be the first to report a local issue!</p>
-        </div>
-      ) : (
-        <div className="problems-list">
-          {problems.map(problem => (
-            <div key={problem.id} className="problem-card">
-              <div className="problem-image">
-                <img src={problem.image} alt={problem.title} />
-              </div>
-              <div className="problem-details">
-                <h3>{problem.title}</h3>
-                <p className="problem-description">{problem.description}</p>
-                <div className="problem-meta">
-                  <span className="location">{problem.location}</span>
-                  <span className={`status ${getStatusClass(problem.status)}`}>
-                    {getStatusText(problem.status)}
-                  </span>
-                </div>
-                
-                {(user && (user.role === 'authority' || user.role === 'ngo')) && (
-                  <div className="status-actions">
-                    {problem.status !== 'in-progress' && (
-                      <button 
-                        className="secondary-btn small"
-                        onClick={() => handleUpdateStatus(problem.id, 'in-progress')}
-                      >
-                        {t.markAsSolving}
-                      </button>
-                    )}
-                    {problem.status !== 'resolved' && (
-                      <button 
-                        className="primary-btn small"
-                        onClick={() => handleUpdateStatus(problem.id, 'resolved')}
-                      >
-                        {t.markAsSolved}
-                      </button>
-                    )}
-                  </div>
-                )}
-                
-                <div className="problem-footer">
-                  <span className="reporter">Reported by: {problem.reporter}</span>
-                  <span className="date">{problem.date}</span>
-                  <span className="upvotes">👍 {problem.upvotes}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+const ViewProblemsView = ({ problems, user, onUpdateStatus, onAddComment, onUpvote, t }) => (
+  <div className="view-problems">
+    <div className="section-header">
+      <h2>Recent Community Reports</h2>
+      <p>Stay updated with resolved and pending issues in your area.</p>
     </div>
-  );
-};
-
-const DashboardView = () => {
-  // Sample data - in a real app this would come from an API
-  const stats = {
-    totalProblems: 1247,
-    resolved: 832,
-    pending: 215,
-    inProgress: 200
-  };
-  
-  const cityRankings = [
-    { city: "Mumbai", resolved: 320, rank: 1 },
-    { city: "Delhi", resolved: 280, rank: 2 },
-    { city: "Bangalore", resolved: 240, rank: 3 },
-    { city: "Chennai", resolved: 190, rank: 4 },
-    { city: "Kolkata", resolved: 160, rank: 5 }
-  ];
-  
-  return (
-    <div className="dashboard-view">
-      <h2>Transparency Dashboard</h2>
-      
-      <div className="stats-overview">
-        <div className="stat-card">
-          <h3>Total Problems</h3>
-          <p className="stat-number">{stats.totalProblems}</p>
-        </div>
-        
-        <div className="stat-card">
-          <h3>Resolved</h3>
-          <p className="stat-number resolved">{stats.resolved}</p>
-        </div>
-        
-        <div className="stat-card">
-          <h3>In Progress</h3>
-          <p className="stat-number in-progress">{stats.inProgress}</p>
-        </div>
-        
-        <div className="stat-card">
-          <h3>Pending</h3>
-          <p className="stat-number pending">{stats.pending}</p>
-        </div>
-      </div>
-      
-      <div className="charts-section">
-        <div className="chart-container">
-          <h3>City Rankings by Resolved Issues</h3>
-          <table className="rankings-table">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>City</th>
-                <th>Issues Resolved</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cityRankings.map(city => (
-                <tr key={city.city}>
-                  <td>{city.rank}</td>
-                  <td>{city.city}</td>
-                  <td>{city.resolved}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <div className="problems-list">
+      {problems.map(p => (
+        <ProblemCard
+          key={p.id}
+          problem={p}
+          user={user}
+          onUpdateStatus={onUpdateStatus}
+          onAddComment={onAddComment}
+          onUpvote={onUpvote}
+          t={t}
+        />
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
-const AuthModal = ({ mode, setMode, onClose, onLogin, t }) => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [role, setRole] = useState('citizen');
-  const [isLoading, setIsLoading] = useState(false);
-  
-  const handleSubmit = (e) => {
+const ProblemCard = ({ problem, user, onUpdateStatus, onAddComment, onUpvote, t }) => {
+  const [commentText, setCommentText] = useState('');
+
+  const submitComment = (e) => {
     e.preventDefault();
-    setIsLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      if (mode === 'signup') {
-        if (password !== confirmPassword) {
-          alert('Passwords do not match!');
-          setIsLoading(false);
-          return;
-        }
-      }
-      
-      // Simulate successful login/signup
-      onLogin({ name: username, role });
-      setIsLoading(false);
-    }, 1000);
+    if (commentText.trim()) {
+      onAddComment(problem.id, commentText);
+      setCommentText('');
+    }
   };
-  
+
   return (
-    <div className="auth-modal-overlay" onClick={onClose}>
-      <div className="auth-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="auth-modal-header">
-          <h2>{mode === 'login' ? t.login : t.signup}</h2>
-          <button className="close-btn" onClick={onClose}>×</button>
+    <div className="problem-card">
+      <div className="problem-image">
+        <img src={problem.image} alt="" />
+        <div className="badge-overlay">
+          <span className={`status-badge status-${problem.status}`}>{problem.status}</span>
+          <span className={`priority-badge priority-${problem.priority}`}>{problem.priority} Priority</span>
         </div>
-        
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <label htmlFor="username">{t.username}</label>
+      </div>
+      <div className="problem-details">
+        <div className="category-tag">{problem.category}</div>
+        <h3>{problem.title}</h3>
+        <div className="location-tag"><Icons.Location /> {problem.location}</div>
+        <p className="problem-description">{problem.description}</p>
+
+        {/* Authority-only Status Actions */}
+        {user && (user.role === 'authority' || user.role === 'ngo') && (
+          <div className="admin-actions">
+            <button className="primary-btn small" onClick={() => onUpdateStatus(problem.id, 'resolved')}>{t.markAsSolved}</button>
+            <button className="secondary-btn small" onClick={() => onUpdateStatus(problem.id, 'in-progress')}>{t.underReview}</button>
+          </div>
+        )}
+
+        {/* Comment System - Available for both roles */}
+        <div className="comments-section">
+          <h4>Discussion</h4>
+          <div className="comments-list">
+            {problem.comments && problem.comments.map(c => (
+              <div key={c.id} className={`comment ${c.role === 'authority' ? 'authority-comment' : ''}`}>
+                <div className="comment-header">
+                  <strong>{c.user}</strong>
+                  <span className="role-chip">{c.role}</span>
+                </div>
+                <p>{c.text}</p>
+              </div>
+            ))}
+          </div>
+          <form className="comment-form" onSubmit={submitComment}>
             <input
               type="text"
-              id="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
+              placeholder="Add your perspective..."
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
             />
+            <button type="submit"><Icons.Send /></button>
+          </form>
+        </div>
+
+        <div className="problem-footer">
+          <div className="reporter-info">
+            <strong>{problem.reporter}</strong>
+            <span>{problem.date}</span>
           </div>
-          
-          <div className="form-group">
-            <label htmlFor="password">{t.password}</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+          <div className="upvote-count" onClick={() => onUpvote(problem.id)} style={{ cursor: 'pointer' }}>
+            <Icons.Award /> {problem.upvotes} Support
           </div>
-          
-          {mode === 'signup' && (
-            <div className="form-group">
-              <label htmlFor="confirmPassword">{t.confirmPassword}</label>
-              <input
-                type="password"
-                id="confirmPassword"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-              />
-            </div>
-          )}
-          
-          <div className="form-group">
-            <label>{t.loginAs}</label>
-            <div className="role-selection">
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="citizen"
-                  checked={role === 'citizen'}
-                  onChange={(e) => setRole(e.target.value)}
-                />
-                {t.citizen}
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="authority"
-                  checked={role === 'authority'}
-                  onChange={(e) => setRole(e.target.value)}
-                />
-                {t.authority}
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="ngo"
-                  checked={role === 'ngo'}
-                  onChange={(e) => setRole(e.target.value)}
-                />
-                {t.ngo}
-              </label>
-            </div>
-          </div>
-          
-          <button 
-            type="submit" 
-            className="primary-btn"
-            disabled={isLoading}
-          >
-            {isLoading 
-              ? 'Processing...' 
-              : (mode === 'login' ? t.loginBtn : t.signupBtn)
-            }
-          </button>
-        </form>
-        
-        <div className="auth-toggle">
-          {mode === 'login' ? (
-            <p>
-              {t.dontHaveAccount}{' '}
-              <button onClick={() => setMode('signup')}>
-                {t.signup}
-              </button>
-            </p>
-          ) : (
-            <p>
-              {t.alreadyHaveAccount}{' '}
-              <button onClick={() => setMode('login')}>
-                {t.login}
-              </button>
-            </p>
-          )}
         </div>
       </div>
     </div>
   );
 };
 
-const Footer = () => {
+
+
+const AuthModal = ({ mode, setMode, onClose, onLogin, t, fullPage }) => {
+  const [role, setRole] = useState('citizen');
+  const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
+
   return (
-    <footer className="footer">
-      <div className="container">
-        <p>&copy; 2025 Local Problem Solver. All rights reserved.</p>
-        <div className="footer-links">
-          <a href="#">About Us</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Contact</a>
-        </div>
+    <div className={fullPage ? "auth-card-full" : "auth-card"} onClick={e => e.stopPropagation()}>
+      {!fullPage && <button className="close-btn" onClick={onClose}>&times;</button>}
+      <div className="auth-header">
+        <h2>{mode === 'login' ? 'Continue Solving' : 'Create Community Account'}</h2>
+        <p>{mode === 'login' ? 'Access your reports and history.' : 'Start contributing to your neighborhood today.'}</p>
       </div>
-    </footer>
+
+      <form onSubmit={e => { e.preventDefault(); onLogin({ name: name || 'Alexander', role: role, email: email }); }}>
+        <div className="role-selector">
+          <label className={`role-option ${role === 'citizen' ? 'selected' : ''}`}>
+            <input type="radio" name="role" value="citizen" checked={role === 'citizen'} onChange={e => setRole(e.target.value)} />
+            <Icons.User />
+            <span>{t.citizen}</span>
+          </label>
+          <label className={`role-option ${role === 'authority' ? 'selected' : ''}`}>
+            <input type="radio" name="role" value="authority" checked={role === 'authority'} onChange={e => setRole(e.target.value)} />
+            <Icons.Dashboard />
+            <span>{t.authority}</span>
+          </label>
+        </div>
+
+        <div className="form-group">
+          <label>Full Name</label>
+          <input type="text" required value={name} onChange={e => setName(e.target.value)} placeholder="Jane Doe" />
+        </div>
+        <div className="form-group">
+          <label>Email ID</label>
+          <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.org" />
+        </div>
+        <div className="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" className="primary-btn" style={{ width: '100%', padding: '1rem' }}>
+          {mode === 'login' ? 'Secure Login' : 'Register Account'}
+        </button>
+      </form>
+      <div className="auth-footer">
+        <p>
+          {mode === 'login' ? "Don't have an account yet? " : "Already have an account? "}
+          <span className="toggle-auth" onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
+            {mode === 'login' ? 'Sign up' : 'Sign in'}
+          </span>
+        </p>
+      </div>
+    </div>
   );
 };
+
+const Footer = () => (
+  <footer className="footer">
+    <div className="container">
+      <div className="footer-content">
+        <div className="footer-brand">
+          <h3>Solver.</h3>
+          <p>The community resolution platform.</p>
+        </div>
+        <div className="footer-links">
+          <a href="#">Security</a>
+          <a href="#">Transparency</a>
+          <a href="#">Contact Support</a>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <p>&copy; 2024 Solver Community Org. Built with ❤️ for cities.</p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default App;
